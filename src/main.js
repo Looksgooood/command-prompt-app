@@ -1,3 +1,5 @@
+import './style.css';
+
 const playBtn = document.getElementById("playBtn");
 const dancerWrap = document.getElementById("dancerWrap");
 const snow = document.getElementById("snow");
