@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Santa Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true" id="snow"></div>
+
+    <main class="stage">
+      <p class="brand">Santa Buddy</p>
+      <h1 class="headline">Ready to jingle</h1>
+      <p class="support">Tap play and watch him groove.</p>
+
+      <div class="spotlight" aria-hidden="true"></div>
+
+      <div class="dancer-wrap" id="dancerWrap">
+        <div class="dancer" id="dancer">
+          <img
+            class="buddy"
+            src="./public/buddy-santa.jpg"
+            alt="Green crocheted buddy wearing a fluffy red Santa hat"
+            width="1152"
+            height="864"
+            fetchpriority="high"
+          />
+          <div class="hat-bobble" aria-hidden="true"></div>
+        </div>
+        <div class="shadow" aria-hidden="true"></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="cta" id="playBtn" aria-pressed="false">
+          <span class="cta-icon" aria-hidden="true">▶</span>
+          <span class="cta-label">Play music &amp; dance</span>
+        </button>
+      </div>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
