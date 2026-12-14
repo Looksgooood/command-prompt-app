@@ -1,3 +1,10 @@
 # Santa Buddy
 
-A tiny festive page that puts a Santa hat on a crocheted green buddy and lets him dance to a synthesized holiday jingle.
+Festive page where a crocheted buddy wears a Santa hat and dances to a synthesized jingle.
+
+```bash
+npm install
+npm run dev
+```
+
+Production build: `npm run build` (output in `dist/`).
