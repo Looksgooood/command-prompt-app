@@ -1,0 +1,10 @@
+{
+  "name": "santa-buddy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Festive dancing crochet buddy with Santa hat and music",
+  "scripts": {
+    "start": "python3 -m http.server 3000 --bind 127.0.0.1",
+    "build": "mkdir -p dist/assets && cp index.html styles.css app.js dist/ && cp assets/buddy-santa.jpg dist/assets/"
+  }
+}
