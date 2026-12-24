@@ -6,7 +6,7 @@ const INTL_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", 
 const INTL_FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 
 const state = {
-  view: "songs",
+  view: "chords",
   songId: null,
   mode: "notes",
   step: 0,
@@ -15,6 +15,9 @@ const state = {
   naming: "sv",
   octave: 0,
   playing: false,
+  pickRoot: 0,
+  pickQuality: "maj",
+  songChords: [],
 };
 
 const audio = {
@@ -70,6 +73,8 @@ function playTone(midi, duration = 0.7, when = null, gainValue = 0.22) {
 
 function chordMidis(rootPc, quality, transpose) {
   const root = 48 + ((rootPc + transpose) % 12 + 12) % 12;
+  if (quality === "7") return [root, root + 4, root + 7, root + 10];
+  if (quality === "m7") return [root, root + 3, root + 7, root + 10];
   const third = quality === "min" || quality === "m" || quality === "dim" ? 3 : 4;
   const fifth = quality === "dim" ? 6 : 7;
   return [root, root + third, root + fifth, root + 12];
@@ -123,10 +128,31 @@ function displayKey(song) {
 }
 
 function chordLabel(chord, song) {
-  const flats = useFlats(song) || state.transpose < 0;
-  const root = pitchName(chord.root + state.transpose, flats, state.naming);
-  const quality = chord.quality === "min" || chord.quality === "m" ? "m" : chord.quality === "dim" ? "dim" : "";
+  const shift = state.view === "song" ? state.transpose : 0;
+  const pc = ((chord.root + shift) % 12 + 12) % 12;
+  const flats = useFlats(song) || shift < 0;
+  const root = state.naming === "sv" ? rootLabel(pc) : pitchName(pc, flats, state.naming);
+  const quality =
+    chord.quality === "m7"
+      ? "m7"
+      : chord.quality === "7"
+        ? "7"
+        : chord.quality === "min" || chord.quality === "m"
+          ? "m"
+          : chord.quality === "dim"
+            ? "dim"
+            : "";
   return root + quality;
+}
+
+function pickedChord() {
+  return { root: state.pickRoot, quality: state.pickQuality };
+}
+
+function rememberChord(chord) {
+  const last = state.songChords.at(-1);
+  if (last && last.root === chord.root && last.quality === chord.quality) return;
+  state.songChords.push({ root: chord.root, quality: chord.quality });
 }
 
 function currentSong() {
@@ -383,35 +409,69 @@ function renderFreePiano() {
   `;
 }
 
-const FREE_CHORDS = [
-  { name: "C", root: 0, quality: "maj" },
-  { name: "Dm", root: 2, quality: "min" },
-  { name: "Em", root: 4, quality: "min" },
-  { name: "F", root: 5, quality: "maj" },
-  { name: "G", root: 7, quality: "maj" },
-  { name: "Am", root: 9, quality: "min" },
-  { name: "Bb", root: 10, quality: "maj" },
-  { name: "D", root: 2, quality: "maj" },
-  { name: "A", root: 9, quality: "maj" },
-  { name: "E", root: 4, quality: "maj" },
-  { name: "Gm", root: 7, quality: "min" },
-  { name: "Cm", root: 0, quality: "min" },
+const ROOTS = [0, 2, 4, 5, 7, 9, 11];
+const ALTERED_ROOTS = [1, 3, 6, 8, 10];
+const QUALITIES = [
+  ["maj", "Dur"],
+  ["min", "Moll"],
+  ["7", "7"],
+  ["m7", "m7"],
 ];
 
+function rootLabel(pc) {
+  if (state.naming === "sv") {
+    const swedish = { 1: "Ciss", 3: "Ess", 6: "Fiss", 8: "Ass", 10: "B" };
+    if (swedish[pc]) return swedish[pc];
+  }
+  return pitchName(pc, pc === 10 || pc === 3 || pc === 8 || pc === 1, state.naming);
+}
+
+function rootButton(pc) {
+  const selected = state.pickRoot === pc ? " is-picked" : "";
+  const label = rootLabel(pc);
+  return `<button type="button" class="root${selected}" data-pick-root="${pc}" aria-pressed="${state.pickRoot === pc}">${label}</button>`;
+}
+
 function renderFreeChords() {
+  const chord = pickedChord();
+  const label = chordLabel(chord, { key: "C" });
+  const history = state.songChords
+    .map(
+      (item, index) =>
+        `<button type="button" class="pad song-chord" data-history="${index}">${chordLabel(item, { key: "C" })}</button>`
+    )
+    .join("");
   return `
     <main class="screen with-bar">
       <h1 class="free-title">Ackord</h1>
-      <p class="lede">Tryck på ett ackord för att höra det. Använd det när du sjunger eller spelar fritt.</p>
-      <div class="pads">
-        ${FREE_CHORDS.map(
-          (chord) =>
-            `<button type="button" class="pad" data-chord-root="${chord.root}" data-chord-quality="${chord.quality}">${chordLabel(chord, { key: "C" })}</button>`
+      <p class="lede">Välj ackordet som står i sångboken. Tryck på grundtonen, välj dur, moll eller 7, och spela.</p>
+      <section class="now">
+        <p class="kicker">Valt ackord</p>
+        <p class="big">${label}</p>
+      </section>
+      <div class="quality" role="group" aria-label="Ackordtyp">
+        ${QUALITIES.map(
+          ([id, name]) =>
+            `<button type="button" data-quality="${id}" aria-pressed="${state.pickQuality === id}">${name}</button>`
         ).join("")}
       </div>
+      <div class="roots" role="group" aria-label="Grundtoner">
+        ${ROOTS.map(rootButton).join("")}
+      </div>
+      <div class="roots altered" role="group" aria-label="Höjda och sänkta grundtoner">
+        ${ALTERED_ROOTS.map(rootButton).join("")}
+      </div>
       <div class="actions">
+        <button type="button" class="chip primary" data-act="play-picked">Spela ${label}</button>
+        <button type="button" class="chip" data-act="new-song">Ny sång</button>
         <button type="button" class="chip" data-act="naming">${state.naming === "sv" ? "Tonnamn: H" : "Tonnamn: B"}</button>
       </div>
+      <h2 class="song-chords-title">Sångens ackord</h2>
+      ${
+        history
+          ? `<div class="pads song-strip">${history}</div>`
+          : `<p class="hint">När du spelar ett ackord läggs det här, så du kan trycka fram samma sång igen.</p>`
+      }
     </main>
     ${bottomBar("chords")}
   `;
@@ -509,6 +569,39 @@ document.getElementById("app").addEventListener("click", async (event) => {
     return;
   }
 
+  if (button.dataset.pickRoot) {
+    state.pickRoot = Number(button.dataset.pickRoot);
+    await unlockAudio();
+    const chord = pickedChord();
+    playChord(chord.root, chord.quality, 0);
+    rememberChord(chord);
+    render();
+    return;
+  }
+
+  if (button.dataset.quality) {
+    state.pickQuality = button.dataset.quality;
+    await unlockAudio();
+    const chord = pickedChord();
+    playChord(chord.root, chord.quality, 0);
+    const last = state.songChords.at(-1);
+    if (last && last.root === chord.root) last.quality = chord.quality;
+    else rememberChord(chord);
+    render();
+    return;
+  }
+
+  if (button.dataset.history) {
+    const chord = state.songChords[Number(button.dataset.history)];
+    if (!chord) return;
+    state.pickRoot = chord.root;
+    state.pickQuality = chord.quality;
+    await unlockAudio();
+    playChord(chord.root, chord.quality, 0);
+    render();
+    return;
+  }
+
   if (button.dataset.chordRoot) {
     await unlockAudio();
     playChord(Number(button.dataset.chordRoot), button.dataset.chordQuality, state.view === "song" ? state.transpose : 0);
@@ -539,6 +632,19 @@ document.getElementById("app").addEventListener("click", async (event) => {
   }
   if (act === "naming") {
     state.naming = state.naming === "sv" ? "intl" : "sv";
+    render();
+    return;
+  }
+  if (act === "play-picked") {
+    await unlockAudio();
+    const chord = pickedChord();
+    playChord(chord.root, chord.quality, 0);
+    rememberChord(chord);
+    render();
+    return;
+  }
+  if (act === "new-song") {
+    state.songChords = [];
     render();
     return;
   }
