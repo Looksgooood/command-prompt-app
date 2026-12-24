@@ -1,0 +1,506 @@
+:root {
+  --bg: #10261d;
+  --bg-2: #173328;
+  --card: #1d3d30;
+  --cream: #f6f1e6;
+  --cream-dim: #d9d0c0;
+  --ink: #14241c;
+  --holly: #d3263d;
+  --gold: #e4b15a;
+  --key-white: #f7f3ea;
+  --key-black: #1a1a1a;
+  --line: rgba(246, 241, 230, 0.14);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-ui: "Outfit", "Segoe UI", sans-serif;
+  --bar: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-ui);
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  transform: translateY(-160%);
+  background: var(--cream);
+  color: var(--ink);
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  z-index: 20;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+.screen {
+  min-height: 100dvh;
+  padding:
+    calc(0.9rem + env(safe-area-inset-top, 0px))
+    max(0.9rem, env(safe-area-inset-right, 0px))
+    calc(1.2rem + env(safe-area-inset-bottom, 0px))
+    max(0.9rem, env(safe-area-inset-left, 0px));
+}
+
+.screen.with-bar {
+  padding-bottom: calc(var(--bar) + 1.6rem);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.lede {
+  margin: 0.45rem 0 0;
+  max-width: 28ch;
+  color: var(--cream-dim);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+.song-list {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.song-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #214636, var(--card));
+  color: var(--cream);
+  border-radius: 1.1rem;
+  padding: 0.95rem 1rem;
+  min-height: 4.4rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.song-card strong {
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.song-card span {
+  color: var(--cream-dim);
+  font-size: 0.92rem;
+}
+
+.song-card:active,
+.pad:active,
+.key:active,
+.chip:active,
+.icon-btn:active,
+.tab:active {
+  scale: 0.98;
+}
+
+.credit {
+  margin: 1.4rem 0 0;
+  color: var(--cream-dim);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.credit a {
+  color: var(--gold);
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  padding:
+    0.45rem max(0.6rem, env(safe-area-inset-right, 0px))
+    max(0.45rem, env(safe-area-inset-bottom, 0px))
+    max(0.6rem, env(safe-area-inset-left, 0px));
+  background: rgba(12, 28, 22, 0.94);
+  border-top: 1px solid var(--line);
+}
+
+.tab {
+  min-height: 3.1rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: transparent;
+  color: var(--cream-dim);
+  font-weight: 650;
+}
+
+.tab[aria-current="page"] {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.icon-btn,
+.chip,
+.text-btn {
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--cream);
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  border-radius: 0.85rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.song-head h1 {
+  margin: 0.7rem 0 0.15rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 7vw, 2.3rem);
+  line-height: 1.05;
+}
+
+.meta {
+  margin: 0;
+  color: var(--cream-dim);
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding: 0.3rem;
+  border-radius: 1rem;
+  background: #0d2119;
+}
+
+.modes button {
+  min-height: 2.8rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: transparent;
+  color: var(--cream-dim);
+  font-weight: 650;
+}
+
+.modes button[aria-pressed="true"] {
+  background: var(--holly);
+  color: white;
+}
+
+.now {
+  margin-top: 0.9rem;
+  padding: 1rem;
+  border-radius: 1.2rem;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.now .kicker {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5d5346;
+}
+
+.now .big {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 12vw, 3.4rem);
+  line-height: 0.95;
+}
+
+.now .lyric {
+  margin: 0.35rem 0 0;
+  font-size: 1.15rem;
+}
+
+.line {
+  margin: 0.85rem 0 0;
+  color: var(--cream-dim);
+  line-height: 1.45;
+  font-size: 1.02rem;
+}
+
+.line mark {
+  background: transparent;
+  color: var(--gold);
+  font-weight: 750;
+}
+
+.quality {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.quality button,
+.root {
+  min-height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--bg-2);
+  color: var(--cream);
+  font-weight: 750;
+}
+
+.quality button[aria-pressed="true"],
+.root.is-picked {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.roots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.roots.altered {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.root {
+  font-size: 1.15rem;
+}
+
+.song-chords-title {
+  margin: 1.1rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.song-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.song-strip .pad {
+  min-height: 3.6rem;
+  font-size: 1.2rem;
+}
+
+.pads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.pad {
+  min-height: 4.4rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #f3ead8;
+  color: var(--ink);
+  font-size: 1.45rem;
+  font-weight: 750;
+}
+
+.pad.is-now {
+  background: var(--holly);
+  color: white;
+}
+
+.pad.is-next {
+  outline: 3px solid var(--gold);
+  outline-offset: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.primary {
+  background: var(--holly);
+  border-color: transparent;
+  color: white;
+  font-weight: 750;
+}
+
+.piano-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.piano-wrap {
+  margin-top: 0.8rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.2rem;
+}
+
+.piano {
+  position: relative;
+  display: flex;
+  height: 11.5rem;
+  user-select: none;
+  touch-action: none;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: #0b1a14;
+}
+
+.key {
+  position: relative;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.key.white {
+  flex: 0 0 42px;
+  width: 42px;
+  background: linear-gradient(#fff, var(--key-white));
+  color: #3d3428;
+  border-right: 1px solid #d9d0c0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.key.black {
+  position: absolute;
+  top: 0;
+  width: 9%;
+  height: 62%;
+  background: linear-gradient(#3a3a3a, var(--key-black));
+  color: #f4efe4;
+  border-radius: 0 0 0.35rem 0.35rem;
+  z-index: 1;
+  font-size: 0.68rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.3rem;
+}
+
+.key.is-down,
+.key.white.is-target {
+  background: #f0c36a;
+  color: var(--ink);
+}
+
+.key.black.is-down,
+.key.black.is-target {
+  background: #c0172f;
+  color: white;
+}
+
+.hint {
+  margin: 0.55rem 0 0;
+  color: var(--cream-dim);
+  font-size: 0.92rem;
+}
+
+.free-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .screen {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+
+  .pads {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .piano {
+    height: 13rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .song-card:active,
+  .pad:active,
+  .key:active,
+  .chip:active,
+  .icon-btn:active,
+  .tab:active {
+    scale: 1;
+  }
+}

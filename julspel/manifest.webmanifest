@@ -1,0 +1,18 @@
+{
+  "name": "Julspel",
+  "short_name": "Julspel",
+  "description": "Spela toner och ackord till julsånger på telefonen.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10261d",
+  "theme_color": "#143026",
+  "lang": "sv",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
